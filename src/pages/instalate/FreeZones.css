@@ -3,7 +3,7 @@
   padding: 56px 0 97px;
 }
 
-.zones__title {
+.zones .zones__title {
   text-align: center;
   color: var(--c-navy);
 }
@@ -261,5 +261,16 @@
 @media (max-width: 640px) {
   .zones__track {
     --per-view: 1;
+  }
+}
+
+/* Título del tamaño de los que abren cada parte de la página (p. ej. «Talento que se forma…») */
+.zones .zones__title {
+  font-size: 32px;
+  line-height: 1.15;
+}
+@media (max-width: 640px) {
+  .zones .zones__title {
+    font-size: 28px;
   }
 }

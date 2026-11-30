@@ -340,3 +340,166 @@
     padding-left: 16px;
   }
 }
+
+/* ---------- Incentivos: cuadro azul con las dos cifras clave ---------- */
+.compete__feature {
+  list-style: none;
+  margin: 0;
+  padding: 40px 40px;
+  display: grid;
+  gap: 28px;
+  border-radius: 24px;
+  background: linear-gradient(150deg, var(--c-blue-bright), var(--c-navy));
+  color: var(--c-white);
+  box-shadow: 0 24px 48px rgba(1, 63, 122, 0.22);
+}
+.compete__feature li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.compete__feature li + li {
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+.compete__feature-value {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(34px, 3.6vw, 52px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.compete__feature-label {
+  font-size: 18px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* ---------- Reconocimientos: tarjetas con año grande ---------- */
+.compete__panel-inner--stack {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px;
+}
+.compete__panel-inner--stack .compete__copy {
+  text-align: center;
+}
+.compete__awards-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.award {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px 26px 30px;
+  border-radius: 20px;
+  background: #fff8e1;
+  border: 1px solid #f6e3a6;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.award::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: var(--c-yellow);
+}
+.award:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(183, 134, 11, 0.18);
+}
+.award__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--c-yellow);
+  color: var(--c-navy-deep);
+}
+.award__year {
+  margin-top: 8px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--c-blue-title);
+}
+.award__entity {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--c-blue-title);
+}
+.award__text {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #475569;
+}
+/* El primero (fDi · Financial Times) destacado en azul */
+.award--featured {
+  background: var(--c-navy);
+  border-color: var(--c-navy);
+}
+.award--featured .award__year,
+.award--featured .award__entity {
+  color: var(--c-white);
+}
+.award--featured .award__text {
+  color: rgba(255, 255, 255, 0.85);
+}
+@media (prefers-reduced-motion: reduce) {
+  .award,
+  .award:hover {
+    transition: none;
+    transform: none;
+  }
+}
+@media (max-width: 1000px) {
+  .compete__awards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .compete__awards-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .award__year {
+    font-size: 28px;
+  }
+  .compete__feature {
+    padding: 28px 24px;
+  }
+}
+
+/* ---------- Reconocimientos en azul cielo (en vez de amarillo) ---------- */
+.compete-tone-sky { --tone: var(--c-sky); }
+.compete-tone-sky .compete__headline {
+  color: #0089c4; /* azul cielo un poco más oscuro para leerse sobre blanco */
+}
+.award {
+  background: #eaf7fe;
+  border-color: #bfe8fc;
+}
+.award::before {
+  background: var(--c-sky);
+}
+.award:hover {
+  box-shadow: 0 18px 36px rgba(0, 172, 244, 0.2);
+}
+.award__icon {
+  background: var(--c-sky);
+  color: var(--c-white);
+}
+.award--featured {
+  background: var(--c-navy);
+  border-color: var(--c-navy);
+}

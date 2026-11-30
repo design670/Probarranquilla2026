@@ -140,7 +140,7 @@ export type ConnectivityMap = {
    * Selector por región sobre el mapa (portuaria): se dibujan solo las rutas de la
    * región elegida, para que no se enreden. `stops` son ids de `stops`.
    */
-  regions?: { label: string; stops: string[] }[];
+  regions?: { label: string; color: string; stops: string[] }[];
 };
 
 export type ConnectivityContent = {
@@ -209,9 +209,10 @@ export const connectivity = {
             { id: 'sudafrica', name: 'Sudáfrica', label: lbl(10, 5, 'start') },
           ],
           regions: [
-            { label: 'Norteamérica', stops: ['nuevayork', 'charleston', 'savannah', 'porteverglades', 'miami', 'neworleans', 'houston'] },
-            { label: 'Suramérica y el Caribe', stops: ['puertorico', 'ecuador', 'peru', 'chile', 'brasil'] },
-            { label: 'Europa, Asia y África', stops: ['holanda', 'belgica', 'espana', 'turquia', 'israel', 'india', 'china', 'corea', 'sudafrica'] },
+            // Colores de la imagen de referencia del cliente: azul, amarillo y verde
+            { label: 'Norteamérica', color: '#38b6ff', stops: ['nuevayork', 'charleston', 'savannah', 'porteverglades', 'miami', 'neworleans', 'houston'] },
+            { label: 'Suramérica y el Caribe', color: '#fbbf09', stops: ['puertorico', 'ecuador', 'peru', 'chile', 'brasil'] },
+            { label: 'Europa, Asia y África', color: '#7ed321', stops: ['holanda', 'belgica', 'espana', 'turquia', 'israel', 'india', 'china', 'corea', 'sudafrica'] },
           ],
           ariaLabel: 'Mapa de rutas marítimas desde Barranquilla hacia Norteamérica (Miami, Port Everglades, Savannah, Charleston, Nueva York, New Orleans y Houston), Suramérica y el Caribe (Puerto Rico, Ecuador, Perú, Chile y Brasil) y Europa, Asia y África (Holanda, Bélgica, España, Turquía, Israel, Corea, China, India y Sudáfrica)',
         },
@@ -223,7 +224,7 @@ export const connectivity = {
       content: {
         title: 'Conexiones que acercan a mercados',
         heading: 'CONECTIVIDAD AÉREA',
-        subheading: 'Acceso eficiente a mercados internacionales',
+        subheading: 'Acceso a mercados internacionales',
         items: [
           { icon: 'plane', title: 'Vuelos directos internacionales', text: 'a Nueva York, Madrid, Panamá, Miami, Fort Lauderdale, Aruba y Curazao.' },
           { icon: 'pin', title: 'Vuelos directos nacionales', text: 'a Bogotá, Cali, Medellín, Bucaramanga, Cúcuta, Riohacha, San Andrés y Montería.' },
@@ -277,12 +278,12 @@ export const connectivity = {
         table: {
           columns: ['Ciudad destino', 'Proximidad', 'Tiempo estimado'],
           rows: [
-            // Primero Bogotá, luego las ciudades de la costa Caribe y después el resto
+            // Orden del cliente (noviembre 2026): Bogotá, luego la costa Caribe y después el resto
             ['Bogotá', '1.048 km', '18 h'],
-            ['Cartagena', '120 km', '2 h'],
             ['Santa Marta', '100 km', '1 h 40 min'],
-            ['Riohacha', '268 km', '4 h 49 min'],
+            ['Cartagena', '120 km', '2 h'],
             ['Sincelejo', '258 km', '4 h 17 min'],
+            ['Riohacha', '268 km', '4 h 49 min'],
             ['Montería', '376 km', '6 h'],
             ['Medellín', '772 km', '12 h'],
             ['Bucaramanga', '699 km', '12 h'],
@@ -339,7 +340,6 @@ export const connectivity = {
 
 /* ---------- E. Infraestructura ---------- */
 export const infrastructure = {
-  subtitle: 'Un territorio con infraestructura con estándares internacionales',
   title: ['Infraestructura con', 'estándares internacionales'],
   intro:
     'Barranquilla y el Atlántico cuentan con una oferta de zonas francas y parques industriales que facilita la instalación y expansión de empresas. Estos espacios ofrecen infraestructura especializada y condiciones para el desarrollo de operaciones industriales, logísticas y de servicios, conectadas con el ecosistema empresarial del territorio y los mercados nacionales e internacionales.',
@@ -426,17 +426,15 @@ const f = instalateAssets.formacion;
 export const training = {
   title: 'Talento que se forma para las necesidades de tu empresa',
   paragraphs: [
-    'El Servicio Nacional de Aprendizaje (SENA) es una entidad pública colombiana que ofrece formación técnica, tecnológica y complementaria gratuita, orientada a desarrollar las competencias que necesita el sector empresarial.',
-    'En Barranquilla y el Atlántico, el SENA cuenta con centros de formación y programas que contribuyen a preparar talento para diferentes actividades productivas.',
-  ],
-  centersTitle: 'Centros de formación',
+    'El Servicio Nacional de Aprendizaje (SENA) es una entidad pública colombiana que ofrece formación técnica, tecnológica y complementaria gratuita, orientada a desarrollar las competencias que necesita el sector empresarial.',  ],
+  centersTitle: 'Centros de formación especializados',
   offerTitle: '¿Qué ofrece a las empresas?',
   offers: [
     { icon: 'cap', label: 'Formación gratuita', text: 'Programas técnicos, tecnológicos y de actualización de competencias.' },
     { icon: 'gear', label: 'Formación a la medida', text: 'Posibilidad de desarrollar procesos de capacitación según las necesidades empresariales, sujetos a requisitos y disponibilidad.' },
     { icon: 'archive', label: 'Certificación de competencias', text: 'Reconocimiento de habilidades y conocimientos adquiridos mediante la experiencia laboral.' },
   ] as { icon: IconName; label: string; text: string }[],
-  subtitle: 'Barranquilla y el Atlántico son el territorio con mayores centros de formación SENA en el país.',
+  subtitle: 'Barranquilla y el Atlántico son el territorio con mayores centros de formación SENA en el país',
   cards: [
     { tone: 'navy', icon: 'gear', name: 'Servicios', photo: f.servicios, items: ['2 nodos en Barranquilla', '36 laboratorios especializados para contabilidad, finanzas, administración, comercio y mercadeo.'] },
     { tone: 'blue', icon: 'chair', name: 'Madera y Muebles', photo: f.madera, items: ['1 Nodo en Galapa', '11 laboratorios avanzados para tapicería, ensamble, carpintería y diseño de mobiliario.'] },
@@ -557,7 +555,7 @@ export const instalateSupport = {
 /** Información del cliente: «Información entorno competitivo para la inversión.pdf» (noviembre 2026). Se muestra en pestañas. */
 export type CompetitiveSlide = {
   id: string;
-  tone: 'teal' | 'orange' | 'blue' | 'yellow';
+  tone: 'teal' | 'orange' | 'blue' | 'yellow' | 'sky';
   title: string;
   headline: string;
   text?: string;
@@ -569,7 +567,9 @@ export type CompetitiveSlide = {
   terms?: { term: string; text: string }[];
   /** Tabla de beneficios por municipio */
   table?: { head: [string, string, string]; rows: [string, string, string][] };
-  /** Reconocimientos: año / entidad en negrita + descripción */
+  /** Cifras grandes en un cuadro de color al lado del texto (incentivos) */
+  feature?: { value: string; label: string }[];
+  /** Reconocimientos: «año · entidad» + descripción (se muestran en tarjetas) */
   awards?: { when: string; text: string }[];
   link?: { label: string; href: string };
   source?: string;
@@ -618,24 +618,18 @@ export const competitiveness = {
         { term: 'Impuesto sobre ingresos:', text: 'impuesto municipal que pagan las empresas sobre sus ventas o ingresos (en Colombia, ICA).' },
         { term: 'Impuesto a la propiedad:', text: 'impuesto anual sobre terrenos y edificaciones (en Colombia, predial).' },
       ],
-      // Pendiente de validación con el equipo de entorno de negocios, en especial Palmar de Varela (ver PENDIENTES.md)
-      table: {
-        head: ['Municipio', 'Beneficio', 'Requisito principal'],
-        rows: [
-          ['Barranquilla', '100 % en ambos impuestos · 10 años', 'Industria, logística o actividad portuaria en las zonas industriales definidas por la ciudad'],
-          ['Galapa', '100 % en ambos impuestos · 10 años', '30 % de empleados locales y aporte a un fondo educativo municipal'],
-          ['Malambo', '100 % sobre ingresos · 10 años (industria)', 'Inversión mínima de ≈ USD 730.000 y aporte a un fondo educativo municipal'],
-          ['Sabanagrande', '100 % sobre ingresos · 10 años', 'Mínimo 50 empleos (5 años de exención con 15 a 25 empleos)'],
-          ['Soledad', '100 % sobre ingresos · 5 años (industria) o 2 años (comercio y servicios)', '10 o más empleos, 70 % de ellos locales'],
-          ['Palmar de Varela', 'Hasta 50 % en ambos impuestos, decreciente durante 10 años', '40 % de empleados locales'],
-        ],
-      },
+      // Sin tabla por municipio (pedido del cliente, noviembre 2026): el detalle queda en la Guía Tributaria
+      feature: [
+        { value: 'Hasta 10 años', label: 'de exención en impuestos municipales para empresas que se instalan' },
+        { value: '0 %', label: 'de impuesto municipal sobre ingresos por exportaciones' },
+      ],
       link: { label: 'Consulta el detalle en la Guía Tributaria', href: routes.guiaTributaria },
       source: 'Guía Tributaria ProBarranquilla (2025)',
     },
     {
       id: 'reconocimientos',
-      tone: 'yellow',
+      // Azul cielo en vez de amarillo (pedido del cliente, noviembre 2026)
+      tone: 'sky',
       title: 'Reconocimientos y vitrina internacional',
       headline: 'El mundo ya está mirando a Barranquilla',
       awards: [

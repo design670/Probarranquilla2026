@@ -158,3 +158,47 @@
     animation: none;
   }
 }
+
+/* ---------- Rutas por región (portuaria): color propio, pulso en los puertos ---------- */
+.rmap__route[style*='--route'] .rmap__line {
+  stroke: var(--route);
+  stroke-width: 2.2;
+}
+.rmap__route[style*='--route'] .rmap__dot {
+  fill: var(--route);
+}
+.rmap__route {
+  transition: opacity 0.35s ease;
+}
+/* Rutas de las otras regiones: visibles pero en segundo plano */
+.rmap__route.is-muted {
+  opacity: 0.45;
+}
+.rmap__route.is-muted .rmap__pulse {
+  display: none;
+}
+
+.rmap__pulse {
+  fill: none;
+  stroke: var(--route, #2dd4bf);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rmap-pulse 2.2s ease-out infinite;
+}
+@keyframes rmap-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rmap__pulse {
+    animation: none;
+    opacity: 0;
+  }
+}

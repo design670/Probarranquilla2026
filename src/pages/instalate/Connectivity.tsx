@@ -32,7 +32,10 @@ export function Connectivity() {
   const c = tab.content;
   const map = showAlt && c.map.alt ? c.map.alt.map : c.map;
   const regions = map.regions;
-  const stops = regions ? map.stops.filter((st) => regions[region].stops.includes(st.id)) : map.stops;
+  // Portuaria: todas las rutas siempre trazadas, con el color de su región; la región elegida
+  // queda resaltada (con nombres) y las demás en segundo plano
+  const tones = regions && Object.fromEntries(regions.flatMap((r) => r.stops.map((s) => [s, r.color])));
+  const focusStops = regions?.[region].stops;
 
   const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
     const moves: Record<string, number> = { ArrowRight: active + 1, ArrowLeft: active - 1, Home: 0, End: tabs.length - 1 };
@@ -79,11 +82,13 @@ export function Connectivity() {
 
         <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${tab.id}`} className={`connect__panel connect__panel--${tab.id}${c.highlight?.text ? ' connect__panel--strip' : ''}${c.map.alt || c.map.regions ? ' connect__panel--switch' : ''}`}>
           {/* key: el mapa se vuelve a dibujar (con su animación) al cambiar de pestaña */}
-          <div className={`connect__map connect__map--${map.geo}`} key={`${tab.id}-${showAlt}-${region}`}>
+          <div className={`connect__map connect__map--${map.geo}`} key={`${tab.id}-${showAlt}`}>
             <RouteMap
               geo={GEO[map.geo]}
               hub={{ id: 'baq', name: HUB, label: map.hubLabel }}
-              stops={stops}
+              stops={map.stops}
+              tones={tones}
+              focusStops={focusStops}
               ariaLabel={map.ariaLabel}
               kind={map.kind}
               cables={map.cables ? CABLES.cables : undefined}
@@ -99,7 +104,15 @@ export function Connectivity() {
             <div className="connect__switch">
               <div className="connect__switch-group" role="group" aria-label="Rutas por región">
                 {regions.map((r, i) => (
-                  <button key={r.label} type="button" className="connect__switch-btn" aria-pressed={region === i} onClick={() => setRegion(i)}>
+                  <button
+                    key={r.label}
+                    type="button"
+                    className="connect__switch-btn connect__switch-btn--region"
+                    style={{ ['--region' as string]: r.color }}
+                    aria-pressed={region === i}
+                    onClick={() => setRegion(i)}
+                  >
+                    <span className="connect__switch-dot" aria-hidden="true" />
                     {r.label}
                   </button>
                 ))}

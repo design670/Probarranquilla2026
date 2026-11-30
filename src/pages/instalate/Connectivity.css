@@ -628,3 +628,59 @@
   mask-origin: fill-box;
   mask-size: 100% 100%;
 }
+
+/* ---------- Botones sobre los mapas (portuaria y aérea): más contraste ---------- */
+.connect__switch-group {
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 10px;
+  background: rgba(0, 18, 48, 0.85);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+.connect__switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: var(--c-white);
+  font-weight: 600;
+}
+.connect__switch-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+.connect__switch-btn[aria-pressed='true'] {
+  background: var(--c-sky);
+  border-color: var(--c-sky);
+  color: var(--c-white);
+  box-shadow: 0 4px 14px rgba(0, 172, 244, 0.45);
+}
+
+/* Portuaria: cada región con su color (el mismo de sus rutas en el mapa) */
+.connect__switch-dot {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--region);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+.connect__switch-btn--region[aria-pressed='true'] {
+  background: var(--region);
+  border-color: var(--region);
+  color: var(--c-navy-deep);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.connect__switch-btn--region[aria-pressed='true'] .connect__switch-dot {
+  background: var(--c-navy-deep);
+  box-shadow: none;
+}
+/* Que los tres botones de región quepan dentro del recuadro */
+@media (min-width: 1101px) {
+  .connect__switch-btn {
+    padding: 0 14px;
+    font-size: 15px;
+  }
+}

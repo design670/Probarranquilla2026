@@ -5,7 +5,48 @@ import { ArrowLabel } from '../../components/ArrowLabel';
 import './Competitiveness.css';
 
 /** Contenido de cada pestaña: texto a la izquierda; cifras, lista o foto a la derecha. */
+/** «2024 · fDi Intelligence» → año y entidad por separado (algunos no tienen año). */
+function splitAward(when: string) {
+  const [first, ...rest] = when.split(' · ');
+  return /^\d{4}/.test(first) ? { year: first, entity: rest.join(' · ') } : { year: null, entity: when };
+}
+
+/** Reconocimientos: tarjetas con el año grande, la entidad y el logro. */
+function Awards({ awards }: { awards: NonNullable<CompetitiveSlide['awards']> }) {
+  return (
+    <ul className="compete__awards-grid">
+      {awards.map((a, i) => {
+        const { year, entity } = splitAward(a.when);
+        return (
+          <li key={a.when} className={`award${i === 0 ? ' award--featured' : ''}`}>
+            <span className="award__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z" />
+                <path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4" />
+              </svg>
+            </span>
+            <span className="award__year">{year ?? 'Reconocimiento'}</span>
+            <strong className="award__entity">{entity}</strong>
+            {a.text && <span className="award__text">{a.text}</span>}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 function Panel({ s }: { s: CompetitiveSlide }) {
+  if (s.awards) {
+    return (
+      <div key={s.id} className="compete__panel-inner compete__panel-inner--stack">
+        <div className="compete__copy">
+          <h3 className="compete__panel-title">{s.title}</h3>
+          <p className="compete__headline">{s.headline}</p>
+        </div>
+        <Awards awards={s.awards} />
+      </div>
+    );
+  }
   return (
     <div key={s.id} className="compete__panel-inner">
       <div className="compete__copy">
@@ -59,12 +100,12 @@ function Panel({ s }: { s: CompetitiveSlide }) {
           </ul>
         )}
 
-        {s.awards && (
-          <ul className="compete__awards">
-            {s.awards.map((a) => (
-              <li key={a.when}>
-                <strong>{a.when}</strong>
-                {a.text && <span>{a.text}</span>}
+        {s.feature && (
+          <ul className="compete__feature">
+            {s.feature.map((f) => (
+              <li key={f.value}>
+                <strong className="compete__feature-value">{f.value}</strong>
+                <span className="compete__feature-label">{f.label}</span>
               </li>
             ))}
           </ul>

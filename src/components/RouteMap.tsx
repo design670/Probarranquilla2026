@@ -20,6 +20,10 @@ type Props = {
   source?: string;
   /** Solo el país en foco (Colombia), sin los países vecinos: mapas nacional y terrestre. */
   soloFocus?: boolean;
+  /** Color de cada ruta por id de destino (portuaria: un color por región). */
+  tones?: Record<string, string>;
+  /** Destinos resaltados: los demás se atenúan y sin nombre. Sin valor, todos resaltados. */
+  focusStops?: string[];
 };
 
 const EDGE = 14;
@@ -41,7 +45,8 @@ function arc([x1, y1]: [number, number], [x2, y2]: [number, number], k: number) 
 }
 
 /** Mapa SVG con geografía real (Natural Earth) y rutas desde Barranquilla. */
-export function RouteMap({ geo, hub, stops, ariaLabel, kind = 'air', cables, landings, source, soloFocus = false }: Props) {
+export function RouteMap({ geo, hub, stops, ariaLabel, kind = 'air', cables, landings, source, soloFocus = false, tones, focusStops }: Props) {
+  const isOn = (id: string) => !focusStops || focusStops.includes(id);
   const { width: W, height: H } = geo.size ?? airMapSize;
   const h = geo.pts[hub.id];
   const k = kind === 'road' ? 0.08 : 0.18;
@@ -72,8 +77,13 @@ export function RouteMap({ geo, hub, stops, ariaLabel, kind = 'air', cables, lan
         const p = geo.pts[s.id];
         const end = clampToEdge(h, p, W, H);
         const outside = end[0] !== p[0] || end[1] !== p[1];
+        const tone = tones?.[s.id];
         return (
-          <g key={s.id} className="rmap__route" style={{ animationDelay: `${i * 80}ms` }}>
+          <g
+            key={s.id}
+            className={`rmap__route${isOn(s.id) ? '' : ' is-muted'}`}
+            style={{ animationDelay: `${i * 80}ms`, ...(tone ? { ['--route' as string]: tone } : {}) }}
+          >
             <path className="rmap__line" d={arc(h, end, k)} pathLength={1} />
             {planes && (
               <g className="rmap__plane" opacity={0}>
@@ -86,13 +96,17 @@ export function RouteMap({ geo, hub, stops, ariaLabel, kind = 'air', cables, lan
             {outside ? (
               <path className="rmap__arrow" d="M-7 -6 L5 0 L-7 6" transform={`translate(${end[0]} ${end[1]}) rotate(${(Math.atan2(end[1] - h[1], end[0] - h[0]) * 180) / Math.PI})`} />
             ) : (
-              <circle className="rmap__dot" cx={end[0]} cy={end[1]} r={4.5} />
+              <>
+                {/* Pulso suave alrededor del puerto (se detiene con movimiento reducido) */}
+                {kind === 'sea' && <circle className="rmap__pulse" cx={end[0]} cy={end[1]} r={4.5} style={{ animationDelay: `${(i % 6) * 0.35}s` }} />}
+                <circle className="rmap__dot" cx={end[0]} cy={end[1]} r={4.5} />
+              </>
             )}
           </g>
         );
       })}
       {/* Nombres al final: así ninguna línea de ruta pasa por encima de ellos */}
-      {stops.map((s, i) => {
+      {stops.filter((s) => isOn(s.id)).map((s, i) => {
         const end = clampToEdge(h, geo.pts[s.id], W, H);
         return (
           <text key={s.id} className="rmap__label rmap__label--stop" style={{ animationDelay: `${i * 80}ms` }} x={end[0] + s.label.dx} y={end[1] + s.label.dy} textAnchor={s.label.anchor}>

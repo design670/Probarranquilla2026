@@ -9,13 +9,12 @@ export function Infrastructure() {
     <section id="infraestructura" className="infra" aria-labelledby="infra-title">
       <div className="container">
         <header className="infra__head">
-          {/* Sin píldora: título grande y, debajo, el subtítulo en color (como "Conectividad Estratégica") */}
+          {/* Título grande sin subtítulo (el cliente pidió quitarlo, noviembre 2026) */}
           <h2 id="infra-title" className="section-title infra__title">
             {infrastructure.title.map((l) => (
               <span key={l}>{l}</span>
             ))}
           </h2>
-          <p className="infra__subtitle">{infrastructure.subtitle}</p>
           <p className="infra__intro">{infrastructure.intro}</p>
         </header>
 

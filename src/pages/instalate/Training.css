@@ -603,3 +603,37 @@
     padding: 56px var(--gutter) 16px;
   }
 }
+
+/* ---------- Formación SENA con el mismo azul de Talento Joven (una sola parte azul) ---------- */
+.training {
+  background: var(--c-navy);
+  color: var(--c-white);
+  padding-bottom: 88px;
+}
+.training__title,
+.training__lead,
+.training__offer-title,
+.training__centers-title {
+  color: var(--c-white);
+}
+.training__text {
+  color: rgba(255, 255, 255, 0.85);
+}
+.training .training-card {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.training .zones__arrows button {
+  color: var(--c-white);
+}
+.training .zones__arrows button:disabled {
+  color: rgba(255, 255, 255, 0.28);
+}
+.training .zones__arrows button:not(:disabled):hover {
+  color: var(--c-sky);
+}
+.training .zones__dot {
+  background: rgba(255, 255, 255, 0.28);
+}
+.training .zones__dot.is-active {
+  background: var(--c-white);
+}
