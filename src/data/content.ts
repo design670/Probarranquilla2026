@@ -93,7 +93,7 @@ export const mainNav: MegaPanel[] = [
         links: [
           L('Ubicación estratégica y conectividad', `${routes.instalate}#conectividad`),
           L('Infraestructura con estándares internacionales', `${routes.instalate}#infraestructura`),
-          L('Entorno competitivo para la inversión', `${routes.instalate}#resultados`),
+          L('Entorno competitivo para la inversión', `${routes.instalate}#entorno-competitivo`),
           L('Talento Joven y Productivo', `${routes.instalate}#talento`),
           L('Colaboración público-privada', `${routes.instalate}#colaboracion-publico-privada`),
         ],
@@ -198,7 +198,7 @@ export const reasons = {
     { area: 'a', overlay: 'blue', title: 'Colaboración público-privada', image: '/assets/razones/crecimiento.png', alt: 'Edificios residenciales y corporativos de Barranquilla', href: `${routes.instalate}#colaboracion-publico-privada` },
     { area: 'b', overlay: 'cyan', title: 'Ubicación estratégica y conectividad', image: '/assets/razones/infraestructura.png', alt: 'Vista aérea del puerto y el río Magdalena', href: `${routes.instalate}#conectividad` },
     { area: 'c', overlay: 'navy', title: 'Talento Joven y Productivo', image: '/assets/razones/talento.png', alt: 'Operario trabajando en una línea de producción', href: `${routes.instalate}#talento` },
-    { area: 'd', overlay: 'steel', title: 'Entorno competitivo para la inversión', image: '/assets/razones/entorno.png', alt: 'Vista aérea de un parque empresarial', href: `${routes.instalate}#resultados` },
+    { area: 'd', overlay: 'steel', title: 'Entorno competitivo para la inversión', image: '/assets/razones/entorno.png', alt: 'Vista aérea de un parque empresarial', href: `${routes.instalate}#entorno-competitivo` },
     { area: 'e', overlay: 'orange', title: 'Infraestructura con estándares internacionales', image: '/assets/razones/logistica.png', alt: 'Bodega logística con estructura metálica', href: `${routes.instalate}#infraestructura` },
   ] satisfies Reason[],
 };
