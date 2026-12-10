@@ -84,7 +84,9 @@ export function RouteMap({ geo, hub, stops, ariaLabel, kind = 'air', cables, lan
             className={`rmap__route${isOn(s.id) ? '' : ' is-muted'}`}
             style={{ animationDelay: `${i * 80}ms`, ...(tone ? { ['--route' as string]: tone } : {}) }}
           >
-            <path className="rmap__line" d={arc(h, end, k)} pathLength={1} />
+            {/* Aéreas: pathLength 1 para la animación de trazo. Marítimas y terrestres: punteado en px,
+                igual en rutas cortas y largas (con pathLength las cortas se veían continuas) */}
+            <path className="rmap__line" d={arc(h, end, k)} pathLength={kind === 'air' ? 1 : undefined} />
             {planes && (
               <g className="rmap__plane" opacity={0}>
                 {/* Avión apuntando a la derecha; animateMotion lo gira según la ruta */}

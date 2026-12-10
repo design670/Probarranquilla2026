@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { SiteShell } from './SiteShell';
 import { ArrowLabel } from './ArrowLabel';
 import { PageHero } from './PageHero';
@@ -43,14 +43,16 @@ export type ResourcePageContent = {
  * Plantilla de las páginas de Herramientas (Boletines, Guías, Simulador, ProData):
  * hero con título, descripción y botón opcional + fondo gris con las cards.
  */
-export function ResourcePage({ content }: { content: ResourcePageContent }) {
+export function ResourcePage({ content, tabs }: { content: ResourcePageContent; /** Pestañas entre el hero y el listado (página única de Herramientas). */ tabs?: ReactNode }) {
   const { hero, listLabel, layout = 'library', groups, covers = 'contain', filters } = content;
   // Documentos con idioma propio (p. ej. Guía del Inversionista / Investment Guide) solo en su idioma
   const lang = currentLang();
   const items = content.items.filter((item) => !item.lang || item.lang === lang);
   const [category, setCategory] = useState<string | null>(null);
+  // Al cambiar de pestaña (Herramientas) el filtro vuelve a "todos"
+  useEffect(() => setCategory(null), [content]);
   const shown = category ? items.filter((item) => item.category === category) : items;
-  const sectionClass = `resources resources--${layout}${covers === 'fill' ? ' resources--fill' : ''}${filters ? ' resources--filtered' : ''}`;
+  const sectionClass = `resources resources--${layout}${covers === 'fill' ? ' resources--fill' : ''}${filters ? ' resources--filtered' : ''}${tabs ? ' resources--after-tabs' : ''}`;
   const rich = Boolean(hero.text || hero.cta);
 
   const extra = rich ? (
@@ -82,6 +84,7 @@ export function ResourcePage({ content }: { content: ResourcePageContent }) {
       }
       footerVariant="wide"
     >
+      {tabs && <div className="resources-tabs">{tabs}</div>}
       {groups ? (
         <section className={`${sectionClass} resources--grouped`} aria-label={listLabel}>
           {groups.map((group, g) => (

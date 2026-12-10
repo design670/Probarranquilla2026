@@ -1,12 +1,2 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import { ResourcePage } from '../../components/ResourcePage';
-import { taxSimulatorPage } from '../../data/herramientas';
-import '../../styles/tokens.css';
-import '../../styles/global.css';
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <ResourcePage content={taxSimulatorPage} />
-  </StrictMode>,
-);
+// Esta página ahora es una pestaña de /herramientas/: los enlaces antiguos llevan a ella
+window.location.replace('/herramientas/#simulador-de-impuestos');

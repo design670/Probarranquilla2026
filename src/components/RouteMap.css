@@ -27,16 +27,21 @@
   animation-delay: inherit;
 }
 
-/* Rutas marítimas y terrestres: punteadas (sin animación de trazo) */
+/* Rutas marítimas y terrestres: punteadas (sin animación de trazo), mismo punteado en todas */
 .rmap--sea .rmap__line,
 .rmap--road .rmap__line {
-  stroke-dasharray: 0.012 0.012;
+  stroke-dasharray: 5 5;
   stroke-dashoffset: 0;
   animation: none;
 }
 
 .rmap--sea .rmap__line {
   stroke: #7dd3fc;
+}
+
+/* Mapa portuario: solo los puntos de los puertos, sin las líneas de las rutas */
+.rmap--sea .rmap__line {
+  display: none;
 }
 
 @keyframes rmap-draw {

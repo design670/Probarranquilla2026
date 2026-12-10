@@ -66,6 +66,7 @@ export default defineConfig({
         casos: resolve(__dirname, 'casos-de-exito/index.html'),
         evento: resolve(__dirname, 'haz-tu-evento-en-barranquilla/index.html'),
         sectores: resolve(__dirname, 'sectores/index.html'),
+        herramientas: resolve(__dirname, 'herramientas/index.html'),
         boletines: resolve(__dirname, 'boletines/index.html'),
         guiaInversionista: resolve(__dirname, 'guia-del-inversionista/index.html'),
         guiaTributaria: resolve(__dirname, 'guia-tributaria/index.html'),

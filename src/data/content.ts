@@ -32,10 +32,12 @@ export const routes = {
   casosDeExito: '/casos-de-exito/',
   evento: '/haz-tu-evento-en-barranquilla/',
   sectores: '/sectores/',
-  boletines: '/boletines/',
-  guiaInversionista: '/guia-del-inversionista/',
-  guiaTributaria: '/guia-tributaria/',
-  simulador: '/simulador-de-impuestos/',
+  // Herramientas: una sola página con pestañas; cada enlace abre su pestaña
+  herramientas: '/herramientas/',
+  boletines: '/herramientas/#boletines',
+  guiaInversionista: '/herramientas/#guia-del-inversionista',
+  guiaTributaria: '/herramientas/#guia-tributaria',
+  simulador: '/herramientas/#simulador-de-impuestos',
 };
 
 export const utilityBar = {
