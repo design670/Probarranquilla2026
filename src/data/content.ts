@@ -16,7 +16,7 @@ export const brand = {
 
 /** Destinos compartidos entre la barra superior, el mega menú y el Home. */
 export const routes = {
-  prodata: '/prodata/',
+  prodata: '/herramientas/#prodata',
   /** Contacto general: "Contact PB" y la pestaña "Hablemos" */
   contacto: PENDING_HREF,
   home: '/',

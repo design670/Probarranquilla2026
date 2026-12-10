@@ -345,3 +345,7 @@ Carrusel de 4 tarjetas con la información del PDF «Información entorno compet
 
 - **Incentivos tributarios locales:** el PDF indica «Pendiente de validación con el equipo de entorno de negocios, en especial Palmar de Varela». Confirmar la tabla por municipio antes de publicar.
 - El enlace «Consulta el detalle en la Guía Tributaria» lleva a `/guia-tributaria/`.
+
+## Herramientas · Simulador de Impuestos
+
+- **Card en blanco:** la pestaña muestra una card vacía (`simulador-pendiente` en `src/data/herramientas.ts`, con `blank: true`). Falta su contenido: portada, título, texto y botón.

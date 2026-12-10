@@ -82,7 +82,8 @@ export const taxSimulatorPage: ResourcePageContent = {
   },
   layout: 'featured',
   listLabel: 'Simulador de impuestos',
-  items: [],
+  // Card en blanco a pedido del cliente: se llena cuando llegue su contenido (ver PENDIENTES.md)
+  items: [{ id: 'simulador-pendiente', title: 'Simulador de Impuestos', blank: true, action: { kind: 'download', url: null } }],
 };
 
 /* ---------- ProData ---------- */

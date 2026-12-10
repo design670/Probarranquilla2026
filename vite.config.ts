@@ -71,7 +71,6 @@ export default defineConfig({
         guiaInversionista: resolve(__dirname, 'guia-del-inversionista/index.html'),
         guiaTributaria: resolve(__dirname, 'guia-tributaria/index.html'),
         simulador: resolve(__dirname, 'simulador-de-impuestos/index.html'),
-        prodata: resolve(__dirname, 'prodata/index.html'),
         noticias: resolve(__dirname, 'noticias/index.html'),
         blog: resolve(__dirname, 'blog/index.html'),
         informes: resolve(__dirname, 'informes-de-labores/index.html'),

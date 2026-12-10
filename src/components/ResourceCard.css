@@ -193,3 +193,12 @@
     font-size: 48px;
   }
 }
+
+/* Card en blanco (Simulador de Impuestos): mismo tamaño que una card con portada, sin contenido */
+.rcard--blank {
+  min-height: 330px;
+}
+.rcard--blank:hover {
+  background: var(--c-white);
+  transform: none;
+}

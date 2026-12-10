@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { ResourcePage, type ResourcePageContent } from '../../components/ResourcePage';
 import { ArrowLabel } from '../../components/ArrowLabel';
-import { investorGuidePage, taxGuidePage, taxSimulatorPage } from '../../data/herramientas';
+import { investorGuidePage, prodataPage, taxGuidePage, taxSimulatorPage } from '../../data/herramientas';
 import { bulletinsPage } from '../../data/boletines';
 
 /** Pestañas de la página única de Herramientas, en el orden del menú. El id es el ancla (#…). */
@@ -10,6 +10,7 @@ export const TOOLS: { id: string; label: string; content: ResourcePageContent }[
   { id: 'guia-tributaria', label: 'Guía tributaria', content: taxGuidePage },
   { id: 'simulador-de-impuestos', label: 'Simulador de Impuestos', content: taxSimulatorPage },
   { id: 'boletines', label: 'Boletines de tendencias de inversión', content: bulletinsPage },
+  { id: 'prodata', label: 'ProData', content: prodataPage },
 ];
 
 const indexFromHash = () => {

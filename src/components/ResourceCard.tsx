@@ -9,6 +9,8 @@ export type ResourceAction =
 export type Resource = {
   id: string;
   title: string;
+  /** Card en blanco, reservada para contenido que aún no llega (sin título ni acción visibles). */
+  blank?: boolean;
   /** Idioma del documento: solo se muestra con el sitio en ese idioma (sin valor, siempre). */
   lang?: 'es' | 'en';
   /** Categoría para la barra de filtro de la página (opcional). */
@@ -47,6 +49,10 @@ function ArrowIcon() {
 export function ResourceCard({ resource, eager = false }: { resource: Resource; eager?: boolean }) {
   const { id, title, text, image, coverText, action, documentName } = resource;
   const titleId = `resource-${id}`;
+
+  if (resource.blank) {
+    return <article className="rcard rcard--blank" aria-hidden="true" />;
+  }
 
   return (
     <article className={`rcard${text ? ' rcard--with-text' : ''}`} aria-labelledby={titleId}>

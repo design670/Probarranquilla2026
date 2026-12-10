@@ -293,6 +293,17 @@
   gap: 12px;
 }
 
+/* Escritorio: las cinco pestañas en una sola línea */
+@media (min-width: 1025px) {
+  .resources-tabs__list {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  .resources-tabs .news__chip {
+    font-size: 17px;
+  }
+}
+
 .resources-tabs .news__chip[aria-selected='true'] {
   background: var(--c-blue-bright);
   color: var(--c-white);
