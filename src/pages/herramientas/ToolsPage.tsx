@@ -5,12 +5,12 @@ import { investorGuidePage, prodataPage, taxGuidePage, taxSimulatorPage } from '
 import { bulletinsPage } from '../../data/boletines';
 
 /** Pestañas de la página única de Herramientas, en el orden del menú. El id es el ancla (#…). */
-export const TOOLS: { id: string; label: string; content: ResourcePageContent }[] = [
+export const TOOLS: { id: string; label: string; content: ResourcePageContent; /** Pestaña destacada con otro color (ProData) */ highlight?: boolean }[] = [
   { id: 'guia-del-inversionista', label: 'Guía del inversionista', content: investorGuidePage },
   { id: 'guia-tributaria', label: 'Guía tributaria', content: taxGuidePage },
   { id: 'simulador-de-impuestos', label: 'Simulador de Impuestos', content: taxSimulatorPage },
   { id: 'boletines', label: 'Boletines de tendencias de inversión', content: bulletinsPage },
-  { id: 'prodata', label: 'ProData', content: prodataPage },
+  { id: 'prodata', label: 'ProData', content: prodataPage, highlight: true },
 ];
 
 const indexFromHash = () => {
@@ -64,7 +64,7 @@ export function ToolsPage() {
           id={`tool-tab-${t.id}`}
           aria-selected={i === active}
           tabIndex={i === active ? 0 : -1}
-          className="news__chip"
+          className={`news__chip${t.highlight ? ' resources-tabs__tab--highlight' : ''}`}
           onClick={() => select(i)}
           onKeyDown={onKeyDown}
         >

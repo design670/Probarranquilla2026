@@ -309,6 +309,21 @@
   color: var(--c-white);
 }
 
+/* ProData resalta en naranja de marca, esté o no seleccionada */
+.resources-tabs .resources-tabs__tab--highlight {
+  border-color: var(--c-orange);
+  background: var(--c-orange);
+  color: var(--c-white);
+}
+.resources-tabs .resources-tabs__tab--highlight:hover {
+  background: #e84d16;
+}
+.resources-tabs .resources-tabs__tab--highlight[aria-selected='true'] {
+  background: #d9440f;
+  border-color: #d9440f;
+  box-shadow: 0 0 0 3px rgba(255, 90, 32, 0.25);
+}
+
 /* Con pestañas el listado arranca más cerca de ellas */
 .resources.resources--after-tabs {
   padding-top: 48px;

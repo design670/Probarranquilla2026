@@ -126,6 +126,7 @@ export const mainNav: MegaPanel[] = [
   {
     id: 'herramientas',
     label: 'Herramientas',
+    href: routes.herramientas,
     title: ['Herramientas', 'para la toma', 'de decisión de', 'inversión'],
     layout: 'split',
     linksOffset: 423,
@@ -194,11 +195,11 @@ export type Reason = {
 export const reasons = {
   title: ['¿Por qué las empresa globales', 'escogen Barranquilla?'],
   items: [
-    { area: 'a', overlay: 'blue', title: 'Colaboración público-privada', image: '/assets/razones/crecimiento.png', alt: 'Edificios residenciales y corporativos de Barranquilla', href: PENDING_HREF },
-    { area: 'b', overlay: 'cyan', title: 'Ubicación estratégica y conectividad', image: '/assets/razones/infraestructura.png', alt: 'Vista aérea del puerto y el río Magdalena', href: PENDING_HREF },
-    { area: 'c', overlay: 'navy', title: 'Talento Joven y Productivo', image: '/assets/razones/talento.png', alt: 'Operario trabajando en una línea de producción', href: PENDING_HREF },
-    { area: 'd', overlay: 'steel', title: 'Entorno competitivo para la inversión', image: '/assets/razones/entorno.png', alt: 'Vista aérea de un parque empresarial', href: PENDING_HREF },
-    { area: 'e', overlay: 'orange', title: 'Infraestructura con estándares internacionales', image: '/assets/razones/logistica.png', alt: 'Bodega logística con estructura metálica', href: PENDING_HREF },
+    { area: 'a', overlay: 'blue', title: 'Colaboración público-privada', image: '/assets/razones/crecimiento.png', alt: 'Edificios residenciales y corporativos de Barranquilla', href: `${routes.instalate}#colaboracion-publico-privada` },
+    { area: 'b', overlay: 'cyan', title: 'Ubicación estratégica y conectividad', image: '/assets/razones/infraestructura.png', alt: 'Vista aérea del puerto y el río Magdalena', href: `${routes.instalate}#conectividad` },
+    { area: 'c', overlay: 'navy', title: 'Talento Joven y Productivo', image: '/assets/razones/talento.png', alt: 'Operario trabajando en una línea de producción', href: `${routes.instalate}#talento` },
+    { area: 'd', overlay: 'steel', title: 'Entorno competitivo para la inversión', image: '/assets/razones/entorno.png', alt: 'Vista aérea de un parque empresarial', href: `${routes.instalate}#resultados` },
+    { area: 'e', overlay: 'orange', title: 'Infraestructura con estándares internacionales', image: '/assets/razones/logistica.png', alt: 'Bodega logística con estructura metálica', href: `${routes.instalate}#infraestructura` },
   ] satisfies Reason[],
 };
 
